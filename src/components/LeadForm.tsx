@@ -1,8 +1,9 @@
 "use client"
 
 import React, { useState } from 'react';
-import { db } from '@/lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -34,6 +35,7 @@ interface LeadFormProps {
 export const LeadForm = ({ courseName = "General Inquiry", className }: LeadFormProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const firestore = useFirestore();
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -48,28 +50,22 @@ export const LeadForm = ({ courseName = "General Inquiry", className }: LeadForm
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    try {
-      await addDoc(collection(db, "leads"), {
-        ...values,
-        timestamp: serverTimestamp(),
-        status: "new",
-      });
+    const leadsRef = collection(firestore, "leads");
+    
+    addDocumentNonBlocking(leadsRef, {
+      ...values,
+      timestamp: serverTimestamp(),
+      status: "new",
+    }).then(() => {
       setIsSuccess(true);
       toast({
         title: "Success!",
         description: "Your inquiry has been received. Our team will contact you soon.",
       });
       form.reset();
-    } catch (error) {
-      console.error("Error adding document: ", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Something went wrong. Please try again later.",
-      });
-    } finally {
+    }).finally(() => {
       setIsSubmitting(false);
-    }
+    });
   }
 
   if (isSuccess) {

@@ -1,10 +1,11 @@
 "use client"
 
 import React, { useEffect, useState } from 'react';
-import { auth, db } from '@/lib/firebase';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { useAuth, useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
+import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { collection, query, orderBy, onSnapshot, updateDoc, doc, deleteDoc } from 'firebase/firestore';
+import { collection, query, orderBy, doc } from 'firebase/firestore';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { 
@@ -39,14 +40,14 @@ interface Lead {
 }
 
 export default function AdminDashboard() {
-  const [user, setUser] = useState<any>(null);
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [filteredLeads, setFilteredLeads] = useState<Lead[]>([]);
-  const [search, setSearch] = useState('');
-  const [courseFilter, setCourseFilter] = useState('all');
-  const [loading, setLoading] = useState(true);
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
+
+  const [search, setSearch] = useState('');
+  const [courseFilter, setCourseFilter] = useState('all');
 
   // AI Content Generator State
   const [courseName, setCourseName] = useState('');
@@ -55,36 +56,21 @@ export default function AdminDashboard() {
   const [generatedContent, setGeneratedContent] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      if (!currentUser) {
-        router.push('/admin/login');
-      } else {
-        setUser(currentUser);
-      }
-      setLoading(false);
-    });
-    return () => unsubscribe();
-  }, [router]);
+  const leadsQuery = useMemoFirebase(() => {
+    return query(collection(firestore, "leads"), orderBy("timestamp", "desc"));
+  }, [firestore]);
+
+  const { data: leads, isLoading: isLeadsLoading } = useCollection<Omit<Lead, 'id'>>(leadsQuery);
 
   useEffect(() => {
-    if (!user) return;
+    if (!isUserLoading && !user) {
+      router.push('/admin/login');
+    }
+  }, [user, isUserLoading, router]);
 
-    const q = query(collection(db, "leads"), orderBy("timestamp", "desc"));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const data = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as Lead[];
-      setLeads(data);
-      setFilteredLeads(data);
-    });
-
-    return () => unsubscribe();
-  }, [user]);
-
-  useEffect(() => {
-    let result = leads;
+  const filteredLeads = React.useMemo(() => {
+    if (!leads) return [];
+    let result = leads as Lead[];
     if (search) {
       result = result.filter(lead => 
         lead.name.toLowerCase().includes(search.toLowerCase()) || 
@@ -94,32 +80,27 @@ export default function AdminDashboard() {
     if (courseFilter !== 'all') {
       result = result.filter(lead => lead.course === courseFilter);
     }
-    setFilteredLeads(result);
+    return result;
   }, [search, courseFilter, leads]);
 
-  const updateStatus = async (id: string, newStatus: string) => {
-    try {
-      await updateDoc(doc(db, "leads", id), { status: newStatus });
-      toast({ title: "Status Updated", description: `Lead marked as ${newStatus}` });
-    } catch (error) {
-      toast({ variant: "destructive", title: "Error", description: "Could not update status" });
-    }
+  const updateStatus = (id: string, newStatus: string) => {
+    const leadRef = doc(firestore, "leads", id);
+    updateDocumentNonBlocking(leadRef, { status: newStatus });
+    toast({ title: "Status Updated", description: `Lead marked as ${newStatus}` });
   };
 
-  const deleteLead = async (id: string) => {
+  const deleteLead = (id: string) => {
     if (confirm("Are you sure you want to delete this lead?")) {
-      try {
-        await deleteDoc(doc(db, "leads", id));
-        toast({ title: "Lead Deleted" });
-      } catch (error) {
-        toast({ variant: "destructive", title: "Error", description: "Could not delete lead" });
-      }
+      const leadRef = doc(firestore, "leads", id);
+      deleteDocumentNonBlocking(leadRef);
+      toast({ title: "Lead Deleted" });
     }
   };
 
   const handleSignOut = () => {
-    signOut(auth);
-    router.push('/admin/login');
+    signOut(auth).then(() => {
+      router.push('/admin/login');
+    });
   };
 
   const handleGenerateContent = async () => {
@@ -142,7 +123,7 @@ export default function AdminDashboard() {
     }
   };
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" /></div>;
+  if (isUserLoading || isLeadsLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin text-primary" size={32} /></div>;
   if (!user) return null;
 
   return (

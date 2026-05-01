@@ -1,26 +1,34 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { auth } from '@/lib/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Cloud, Lock } from 'lucide-react';
+import { Cloud, Lock, Loader2 } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isSigningIn, setIsSigningIn] = useState(false);
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const router = useRouter();
   const { toast } = useToast();
 
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/admin');
+    }
+  }, [user, isUserLoading, router]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
+    setIsSigningIn(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/admin');
@@ -31,9 +39,17 @@ export default function LoginPage() {
         description: error.message || "Invalid credentials",
       });
     } finally {
-      setIsLoading(false);
+      setIsSigningIn(false);
     }
   };
+
+  if (isUserLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <Loader2 className="animate-spin text-primary" size={32} />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -68,8 +84,8 @@ export default function LoginPage() {
                 required
               />
             </div>
-            <Button type="submit" className="w-full h-12 font-bold" disabled={isLoading}>
-              {isLoading ? "Signing in..." : "Login to Dashboard"}
+            <Button type="submit" className="w-full h-12 font-bold" disabled={isSigningIn}>
+              {isSigningIn ? "Signing in..." : "Login to Dashboard"}
             </Button>
           </form>
           <div className="mt-8 pt-6 border-t border-white/5 text-center">
