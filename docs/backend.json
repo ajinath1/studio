@@ -1,0 +1,321 @@
+{
+  "entities": {
+    "Course": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Course",
+      "type": "object",
+      "description": "Represents a training course offered by Unnati DevOps & Cloud Training Platform, including its detailed content, curriculum, and associated information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Course entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The primary title of the course, e.g., 'CLA / RHCSA'."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "A descriptive subtitle for the course, e.g., 'Beginner Linux'."
+        },
+        "slug": {
+          "type": "string",
+          "description": "A URL-friendly identifier for the course page, e.g., 'cla-rhcsa'."
+        },
+        "heroText": {
+          "type": "string",
+          "description": "The main text displayed in the hero section of the course page."
+        },
+        "overview": {
+          "type": "string",
+          "description": "A brief summary or overview of the course content."
+        },
+        "whatYouWillLearn": {
+          "type": "array",
+          "description": "A list of key topics, skills, or outcomes students will achieve by completing the course.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the course content and structure."
+        },
+        "practicalTraining": {
+          "type": "string",
+          "description": "Details about the practical training components and hands-on labs offered in the course."
+        },
+        "certificationSection": {
+          "type": "string",
+          "description": "Information regarding any certifications associated with the course."
+        },
+        "careerOutcomes": {
+          "type": "array",
+          "description": "A list of potential career paths or advancements after completing the course.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prerequisites": {
+          "type": "string",
+          "description": "Required knowledge or skills a student should possess before joining the course."
+        },
+        "whoShouldJoin": {
+          "type": "string",
+          "description": "Description of the target audience or ideal candidates for the course."
+        },
+        "faqIds": {
+          "type": "array",
+          "description": "References to FAQ entities associated with this course. (Relationship: Course N:N FAQ)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "testimonialIds": {
+          "type": "array",
+          "description": "References to Testimonial entities associated with this course. (Relationship: Course N:N Testimonial)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "heroText",
+        "overview",
+        "whatYouWillLearn",
+        "description",
+        "practicalTraining",
+        "certificationSection",
+        "careerOutcomes",
+        "prerequisites",
+        "whoShouldJoin",
+        "faqIds",
+        "testimonialIds"
+      ]
+    },
+    "Lead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lead",
+      "type": "object",
+      "description": "Represents a potential student (lead) who has expressed interest in a course through a submission form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Lead entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the potential student."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the potential student.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The phone number of the potential student."
+        },
+        "courseName": {
+          "type": "string",
+          "description": "The name of the course the lead is interested in."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time when the lead was generated.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the lead, e.g., 'new', 'contacted', 'enrolled'."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phone",
+        "courseName",
+        "timestamp",
+        "status"
+      ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a testimonial from a past student, used to showcase positive feedback on the website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Testimonial entity."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "The name of the student who provided the testimonial."
+        },
+        "authorTitle": {
+          "type": "string",
+          "description": "The title or role of the author, e.g., 'Former Student', 'DevOps Engineer'."
+        },
+        "quote": {
+          "type": "string",
+          "description": "The actual text content of the testimonial."
+        },
+        "courseIds": {
+          "type": "array",
+          "description": "References to Course entities this testimonial is associated with. Can be linked to multiple courses or none (global). (Relationship: Course N:N Testimonial)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "An optional number to control the display order of testimonials on pages."
+        },
+        "isApproved": {
+          "type": "boolean",
+          "description": "Indicates if the testimonial is approved for public display."
+        }
+      },
+      "required": [
+        "id",
+        "authorName",
+        "quote",
+        "courseIds",
+        "isApproved"
+      ]
+    },
+    "FAQ": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FAQ",
+      "type": "object",
+      "description": "Represents a frequently asked question and its answer, which can be associated with one or more courses.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the FAQ entity."
+        },
+        "question": {
+          "type": "string",
+          "description": "The question itself."
+        },
+        "answer": {
+          "type": "string",
+          "description": "The detailed answer to the question."
+        },
+        "courseIds": {
+          "type": "array",
+          "description": "References to Course entities this FAQ is relevant to. (Relationship: Course N:N FAQ)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "An optional number to control the display order of this FAQ on relevant pages."
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "answer",
+        "courseIds"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/courses/{courseId}",
+        "definition": {
+          "entityName": "Course",
+          "schema": {
+            "$ref": "#/backend/entities/Course"
+          },
+          "description": "Stores details for each training course. Publicly readable for all users, with write/update/delete access restricted to authenticated administrators.",
+          "params": [
+            {
+              "name": "courseId",
+              "description": "The unique identifier for a specific course."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leads/{leadId}",
+        "definition": {
+          "entityName": "Lead",
+          "schema": {
+            "$ref": "#/backend/entities/Lead"
+          },
+          "description": "Records potential student inquiries submitted via lead forms. Any user can create a lead document. Read, update, and delete operations are restricted to authenticated administrators.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "The unique identifier for a specific lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Contains student testimonials. Documents are publicly readable only if the 'isApproved' field is true. Authenticated administrators have full read/write/delete access regardless of approval status. Includes the 'isApproved' field for authorization independence.",
+          "params": [
+            {
+              "name": "testimonialId",
+              "description": "The unique identifier for a specific testimonial."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/faqs/{faqId}",
+        "definition": {
+          "entityName": "FAQ",
+          "schema": {
+            "$ref": "#/backend/entities/FAQ"
+          },
+          "description": "Stores frequently asked questions and their answers. Publicly readable for all users, with write/update/delete access restricted to authenticated administrators.",
+          "params": [
+            {
+              "name": "faqId",
+              "description": "The unique identifier for a specific FAQ."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/admin_roles/{uid}",
+        "definition": {
+          "entityName": "Admin",
+          "schema": {
+            "$ref": "#/backend/entities/Admin"
+          },
+          "description": "A collection where the existence of a document (with its ID being the user's Firebase Auth UID) grants administrative privileges. Used for Database Access Control (DBAC).",
+          "params": [
+            {
+              "name": "uid",
+              "description": "The Firebase Authentication UID of the administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable by strictly adhering to the core design principles and strategy mandates. \n\n**Authorization Independence via Denormalization:** This design achieves Authorization Independence by ensuring that all authorization decisions can be made without requiring `get()` calls to other documents. \n*   For global roles, an `/admin_roles/{uid}` collection is used. An administrator's access is determined solely by the existence of their UID in this collection, allowing rules to use `exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))` without creating dependencies on the data being accessed. This enables atomic operations and simplifies rule debugging. \n*   For public data, such as `courses` and `faqs`, access is granted universally without checking other documents. \n*   For `testimonials`, public readability is governed by an `isApproved` field directly within the `Testimonial` document itself. This avoids cross-document lookups for authorization. \n\n**Structural Segregation for QAPs (Rules are not Filters):** Each collection maintains a homogeneous security posture, making security rules straightforward and enabling efficient `list` operations (QAPs).\n*   `/courses/{courseId}` and `/faqs/{faqId}` collections are designed for public read access and admin-only write access. `list` operations for public users will retrieve all documents, and for admins, all documents, without requiring filters for security.\n*   `/leads/{leadId}` allows public users to create new leads, while only authenticated administrators can read, update, or delete them. `list` operations for admins will retrieve all leads directly.\n*   `/testimonials/{testimonialId}` supports both public and admin access. Public users can `list` testimonials, but the security rules will enforce a query constraint requiring `where(\"isApproved\", \"==\", true)`. This ensures that public users only see approved content and adheres to the QAP principle by forcing the client to provide the necessary filter. Admins can `list` all testimonials without this constraint.\n*   `/admin_roles/{uid}` is a dedicated collection for defining administrative roles, where the mere existence of a document signifies admin status. This explicitly separates authorization data from application data."
+  }
+}

@@ -1,0 +1,132 @@
+/**
+ * Core Philosophy:
+ * This ruleset implements a Database Access Control (DBAC) model combined with public access for marketing content. 
+ * Administrative privileges are managed via a dedicated collection, ensuring authorization decisions are 
+ * independent of the data being accessed.
+ *
+ * Data Structure:
+ * - /courses: Publicly readable marketing data.
+ * - /faqs: Publicly readable support data.
+ * - /testimonials: Conditionally public data based on an approval flag.
+ * - /leads: Inbound inquiry data; publicly creatable but administratively restricted.
+ * - /admin_roles: A lookup collection for user permissions.
+ *
+ * Key Security Decisions:
+ * - Global Roles: Administrative access is determined by the existence of a user's UID in the `/admin_roles` collection.
+ * - QAP (Query as Permission): For testimonials, the rules enforce that public users only see approved content, 
+ *   requiring the client to query with an `isApproved == true` filter.
+ * - Relational Integrity: Enforces consistency between document IDs and internal ID fields during creation.
+ * - Prototyping Flexibility: Focuses on robust authorization (who can access) while allowing flexible data schemas 
+ *   to support rapid iteration of course and lead content.
+ */
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Helper Functions ---
+
+    /** 
+     * @description Checks if the request is from an authenticated user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** 
+     * @description Checks if the current user has an entry in the admin_roles collection.
+     * Uses exists() for authorization independence as per IR reasoning.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid));
+    }
+
+    /** 
+     * @description Combines admin check with existence check for destructive/modifying operations.
+     */
+    function isExistingAdmin() {
+      return isAdmin() && resource != null;
+    }
+
+    /** 
+     * @description Validates that the internal ID of a document matches the document ID in the path.
+     */
+    function matchesPathId(id) {
+      return request.resource.data.id == id;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Controls access to administrative role assignments.
+     * @path /admin_roles/{uid}
+     * @allow (get) Admin user checking their own or others' roles.
+     * @deny (create) Non-admin user attempting to grant themselves admin status.
+     * @principle Role-Based Access Control (RBAC) via a dedicated authorization collection.
+     */
+    match /admin_roles/{uid} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && matchesPathId(uid);
+      allow update: if isExistingAdmin() && matchesPathId(uid);
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Management of training course details.
+     * @path /courses/{courseId}
+     * @allow (get) Public visitor viewing course details.
+     * @deny (update) Authenticated non-admin attempting to modify curriculum.
+     * @principle Public Read with Admin-Only Writes.
+     */
+    match /courses/{courseId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(courseId);
+      allow update: if isExistingAdmin() && matchesPathId(courseId);
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Frequently Asked Questions for the platform and specific courses.
+     * @path /faqs/{faqId}
+     * @allow (list) Public visitor browsing FAQs.
+     * @deny (create) Anonymous user attempting to inject content.
+     * @principle Public Read with Admin-Only Writes.
+     */
+    match /faqs/{faqId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(faqId);
+      allow update: if isExistingAdmin() && matchesPathId(faqId);
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Collection for student testimonials. Public access is filtered by approval status.
+     * @path /testimonials/{testimonialId}
+     * @allow (list) Public visitor querying for approved testimonials.
+     * @deny (get) Public visitor attempting to view a draft/unapproved testimonial.
+     * @principle Conditional Public Read based on internal document state.
+     */
+    match /testimonials/{testimonialId} {
+      allow get, list: if isAdmin() || resource.data.isApproved == true;
+      allow create: if isAdmin() && matchesPathId(testimonialId);
+      allow update: if isExistingAdmin() && matchesPathId(testimonialId);
+      allow delete: if isExistingAdmin();
+    }
+
+    /**
+     * @description Capture of potential student leads via forms.
+     * @path /leads/{leadId}
+     * @allow (create) Any website visitor submitting an inquiry form.
+     * @deny (list) Anonymous user attempting to scrape student contact info.
+     * @principle Public Write-Only (Inbound) with Admin-Restricted Read/Manage.
+     */
+    match /leads/{leadId} {
+      // Any user can create a lead to support public contact forms
+      allow create: if matchesPathId(leadId);
+      // Access to lead data is strictly for administrators
+      allow get, list: if isAdmin();
+      allow update: if isExistingAdmin() && matchesPathId(leadId);
+      allow delete: if isExistingAdmin();
+    }
+  }
+}
