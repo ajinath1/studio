@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { courses } from '@/data/courses';
@@ -91,7 +92,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               </h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {course.learningPoints.map((point, idx) => (
-                  <div key={idx} className="flex gap-3">
+                  <div key={point} className="flex gap-3">
                     <CheckCircle2 className="text-secondary shrink-0" size={20} />
                     <span className="text-muted-foreground font-medium">{point}</span>
                   </div>
@@ -124,7 +125,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                </h2>
                <div className="flex flex-wrap gap-4">
                  {course.outcomes.map((outcome, idx) => (
-                   <div key={idx} className="bg-primary/5 border border-primary/20 py-3 px-6 rounded-full text-sm font-semibold text-primary">
+                   <div key={outcome} className="bg-primary/5 border border-primary/20 py-3 px-6 rounded-full text-sm font-semibold text-primary">
                      {outcome}
                    </div>
                  ))}
@@ -155,7 +156,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <h4 className="text-xl font-headline font-bold">Prerequisites</h4>
               <div className="space-y-3">
                 {course.prerequisites.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-muted-foreground">
+                  <div key={item} className="flex items-center gap-3 text-muted-foreground">
                     <div className="w-1.5 h-1.5 rounded-full bg-secondary" />
                     <span className="text-sm">{item}</span>
                   </div>
@@ -167,7 +168,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <h4 className="text-xl font-headline font-bold">Who Should Join?</h4>
               <div className="space-y-3">
                 {course.whoShouldJoin.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3 text-muted-foreground">
+                  <div key={item} className="flex items-center gap-3 text-muted-foreground">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary" />
                     <span className="text-sm">{item}</span>
                   </div>

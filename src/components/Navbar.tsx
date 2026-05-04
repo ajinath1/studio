@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -76,7 +77,7 @@ export const Navbar = () => {
               alt={logo.description}
               width={200}
               height={50}
-              className="h-10 w-auto"
+              className="h-10 w-auto grayscale brightness-200"
               data-ai-hint={logo.imageHint}
             />
           ) : (
