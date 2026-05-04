@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Cloud, Lock, Loader2 } from 'lucide-react';
+import { GraduationCap, Lock, Loader2 } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -90,8 +90,8 @@ export default function LoginPage() {
           </form>
           <div className="mt-8 pt-6 border-t border-white/5 text-center">
              <div className="flex items-center justify-center gap-2 text-muted-foreground">
-               <Cloud size={16} />
-               <span className="text-xs uppercase tracking-widest font-bold">Unnati CloudDev Portal</span>
+               <GraduationCap size={16} />
+               <span className="text-xs uppercase tracking-widest font-bold">Unnati Development & Training Portal</span>
              </div>
           </div>
         </CardContent>

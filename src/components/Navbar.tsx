@@ -13,7 +13,8 @@ import {
   ShieldCheck, 
   Cpu, 
   Settings, 
-  BrainCircuit 
+  BrainCircuit,
+  GraduationCap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
@@ -67,10 +68,10 @@ export const Navbar = () => {
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center blue-glow">
-            <Cloud className="text-primary-foreground" size={24} />
+            <GraduationCap className="text-primary-foreground" size={24} />
           </div>
           <span className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">
-            Unnati <span className="text-primary">CloudDev</span>
+            Unnati <span className="text-primary">Development & Training Center</span>
           </span>
         </Link>
 

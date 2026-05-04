@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Cloud, Mail, Phone, MapPin, Linkedin, Twitter, Github } from 'lucide-react';
+import { GraduationCap, Mail, Phone, MapPin, Linkedin, Twitter, Github } from 'lucide-react';
 import { courses } from '@/data/courses';
 
 export const Footer = () => {
@@ -12,10 +12,10 @@ export const Footer = () => {
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2">
               <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-                <Cloud className="text-primary-foreground" size={20} />
+                <GraduationCap className="text-primary-foreground" size={20} />
               </div>
               <span className="text-lg font-headline font-bold text-white">
-                Unnati <span className="text-primary">CloudDev</span>
+                Unnati <span className="text-primary">Development Center</span>
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -67,7 +67,7 @@ export const Footer = () => {
               </li>
               <li className="flex gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary shrink-0" size={18} />
-                <span>admissions@unnatidoud.com</span>
+                <span>admissions@unnaticloud.com</span>
               </li>
             </ul>
           </div>
@@ -75,7 +75,7 @@ export const Footer = () => {
         
         <div className="pt-8 border-t border-white/5 text-center">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Unnati CloudDev. All rights reserved. Made for aspiring IT professionals.
+            &copy; {new Date().getFullYear()} Unnati Development and Training Center. All rights reserved. Made for aspiring IT professionals.
           </p>
         </div>
       </div>

@@ -7,8 +7,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Unnati CloudDev - DevOps & Cloud Training Platform',
-  description: 'Start Your Career in DevOps, Cloud & AI with Unnati CloudDev. Industry-certified training and placement support.',
+  title: 'Unnati Development & Training Center - DevOps & Cloud Training Platform',
+  description: 'Start Your Career in DevOps, Cloud & AI with Unnati Development and Training Center. Industry-certified training and placement support.',
 };
 
 export default function RootLayout({
