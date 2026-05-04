@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, Phone, MapPin, Linkedin, Twitter, Github, GraduationCap } from 'lucide-react';
 import { courses } from '@/data/courses';
 
@@ -11,10 +12,8 @@ export const Footer = () => {
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-3">
-              <div className="bg-white p-2 rounded-lg flex items-center justify-center">
-                <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-                  <GraduationCap className="text-primary-foreground" size={20} />
-                </div>
+              <div className="bg-white p-2 rounded-lg flex items-center justify-center shadow-lg">
+                <img src="/logo.png" alt="Unnati Logo" className="h-8 w-auto" />
               </div>
               <span className="text-lg font-headline font-bold text-white">
                 Unnati <span className="text-primary">Development & Training Center</span>
@@ -61,15 +60,26 @@ export const Footer = () => {
             <ul className="space-y-4">
               <li className="flex gap-3 text-sm text-muted-foreground">
                 <MapPin className="text-primary shrink-0" size={18} />
-                <span>Tech Hub, 4th Floor, Sector 62, Noida, UP, India</span>
+                <a 
+                  href="https://www.google.com/maps/search/?api=1&query=Plot+No+60+Shiv+Sawali+CIDCO+Chhatrapati+Sambhajinagar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  Plot No 60, 2nd Floor, Shiv-Sawali, N-7, CIDCO MHADA R-28, Opp. Baliram Patil High School, Chhatrapati Sambhajinagar, Maharashtra 431003
+                </a>
               </li>
               <li className="flex gap-3 text-sm text-muted-foreground">
                 <Phone className="text-primary shrink-0" size={18} />
-                <span>+91 98765 43210</span>
+                <a href="tel:+919028451002" className="hover:text-primary transition-colors">
+                  +91 9028451002
+                </a>
               </li>
               <li className="flex gap-3 text-sm text-muted-foreground">
                 <Mail className="text-primary shrink-0" size={18} />
-                <span>admissions@unnaticloud.com</span>
+                <a href="mailto:admissions@unnaticloud.com" className="hover:text-primary transition-colors">
+                  admissions@unnaticloud.com
+                </a>
               </li>
             </ul>
           </div>

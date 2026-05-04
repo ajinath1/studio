@@ -69,10 +69,7 @@ export const Navbar = () => {
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group">
           <div className="bg-white p-2 rounded-lg flex items-center justify-center shadow-lg">
-             <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-                <GraduationCap className="text-primary-foreground" size={20} />
-             </div>
-             {/* Replace the fallback above with <img src="/logo.png" className="h-8 w-auto" /> when file is available */}
+             <img src="/logo.png" alt="Unnati Logo" className="h-8 w-auto" />
           </div>
           <span className="hidden lg:inline text-lg font-headline font-bold text-white group-hover:text-primary transition-colors">
             Unnati <span className="text-primary">Development & Training Center</span>

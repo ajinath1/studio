@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react';
@@ -13,7 +12,7 @@ export const WhatsAppButton = () => {
   const courseSlug = pathname.startsWith('/course/') ? pathname.split('/').pop() : null;
   const currentCourse = courses.find(c => c.slug === courseSlug);
   
-  const phoneNumber = "919876543210";
+  const phoneNumber = "919028451002";
   const baseMessage = currentCourse 
     ? `Hi! I am interested in the ${currentCourse.name} course at Unnati Development and Training Center. Could you please provide more details?`
     : "Hi! I am interested in DevOps and Cloud training at Unnati Development and Training Center.";
