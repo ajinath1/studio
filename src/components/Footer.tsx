@@ -1,9 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import { GraduationCap, Mail, Phone, MapPin, Linkedin, Twitter, Github } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, Phone, MapPin, Linkedin, Twitter, Github, GraduationCap } from 'lucide-react';
 import { courses } from '@/data/courses';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export const Footer = () => {
+  const logo = PlaceHolderImages.find(img => img.id === 'unnati-logo');
+
   return (
     <footer className="bg-card border-t border-white/5 pt-16 pb-8">
       <div className="container mx-auto px-4">
@@ -11,12 +15,25 @@ export const Footer = () => {
           {/* Brand */}
           <div className="space-y-6">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
-                <GraduationCap className="text-primary-foreground" size={20} />
-              </div>
-              <span className="text-lg font-headline font-bold text-white">
-                Unnati <span className="text-primary">Development Center</span>
-              </span>
+              {logo ? (
+                <Image 
+                  src={logo.imageUrl}
+                  alt={logo.description}
+                  width={200}
+                  height={50}
+                  className="h-10 w-auto grayscale brightness-200"
+                  data-ai-hint={logo.imageHint}
+                />
+              ) : (
+                <>
+                  <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                    <GraduationCap className="text-primary-foreground" size={20} />
+                  </div>
+                  <span className="text-lg font-headline font-bold text-white">
+                    Unnati <span className="text-primary">Development Center</span>
+                  </span>
+                </>
+              )}
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Empowering the next generation of DevOps, Cloud, and AI professionals with world-class training and practical experience.

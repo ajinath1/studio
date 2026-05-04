@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { courses } from '@/data/courses';
 import { 
@@ -24,6 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const courseIcons: Record<string, React.ElementType> = {
   'cla-rhcsa': Terminal,
@@ -38,6 +40,7 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const logo = PlaceHolderImages.find(img => img.id === 'unnati-logo');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,12 +70,25 @@ export const Navbar = () => {
     )}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center blue-glow">
-            <GraduationCap className="text-primary-foreground" size={24} />
-          </div>
-          <span className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">
-            Unnati <span className="text-primary">Development & Training Center</span>
-          </span>
+          {logo ? (
+            <Image 
+              src={logo.imageUrl}
+              alt={logo.description}
+              width={200}
+              height={50}
+              className="h-10 w-auto"
+              data-ai-hint={logo.imageHint}
+            />
+          ) : (
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center blue-glow">
+                <GraduationCap className="text-primary-foreground" size={24} />
+              </div>
+              <span className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">
+                Unnati <span className="text-primary">Development Center</span>
+              </span>
+            </div>
+          )}
         </Link>
 
         {/* Desktop Nav */}

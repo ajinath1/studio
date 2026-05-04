@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "unnati-logo",
+      "description": "Unnati Development and Training Center Logo",
+      "imageUrl": "https://picsum.photos/seed/unnati-logo/400/120",
+      "imageHint": "institute logo"
+    }
+  ]
 }
