@@ -2,7 +2,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { courses } from '@/data/courses';
-import { LeadForm } from '@/components/LeadForm';
 import { 
   Clock, 
   BarChart, 
@@ -10,7 +9,6 @@ import {
   Layers, 
   Terminal, 
   Users, 
-  ChevronRight, 
   BookOpen,
   Award,
   CircleHelp
@@ -18,6 +16,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { LeadForm } from '@/components/LeadForm';
 
 export async function generateStaticParams() {
   return courses.map((course) => ({

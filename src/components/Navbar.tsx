@@ -86,7 +86,7 @@ export const Navbar = () => {
                 <GraduationCap className="text-primary-foreground" size={24} />
               </div>
               <span className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">
-                Unnati <span className="text-primary">Development Center</span>
+                Unnati <span className="text-primary">Development & Training Center</span>
               </span>
             </div>
           )}

@@ -31,7 +31,7 @@ export const Footer = () => {
                     <GraduationCap className="text-primary-foreground" size={20} />
                   </div>
                   <span className="text-lg font-headline font-bold text-white">
-                    Unnati <span className="text-primary">Development Center</span>
+                    Unnati <span className="text-primary">Development & Training Center</span>
                   </span>
                 </>
               )}

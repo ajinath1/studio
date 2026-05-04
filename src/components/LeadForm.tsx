@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react';
@@ -75,7 +76,7 @@ export const LeadForm = ({ courseName = "General Inquiry", className }: LeadForm
           <CheckCircle2 className="text-primary" size={32} />
         </div>
         <h3 className="text-xl font-bold mb-2">Thank You!</h3>
-        <p className="text-muted-foreground mb-6">We've received your inquiry for <strong>{courseName}</strong>. A career counselor will get back to you within 24 hours.</p>
+        <p className="text-muted-foreground mb-6">We've received your inquiry for <strong>{courseName}</strong> at Unnati Development Center. A career counselor will get back to you within 24 hours.</p>
         <Button variant="outline" onClick={() => setIsSuccess(false)}>Send Another Inquiry</Button>
       </div>
     );

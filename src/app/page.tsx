@@ -1,8 +1,8 @@
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { courses } from '@/data/courses';
-import { LeadForm } from '@/components/LeadForm';
 import { 
   Rocket, 
   ChevronRight, 
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { LeadForm } from '@/components/LeadForm';
 
 const courseIcons: Record<string, React.ElementType> = {
   'cla-rhcsa': Terminal,
@@ -164,7 +165,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-12">
               <div>
-                <h2 className="text-3xl lg:text-4xl font-headline font-bold mb-4">Why Unnati CloudDev?</h2>
+                <h2 className="text-3xl lg:text-4xl font-headline font-bold mb-4">Why Unnati Development Center?</h2>
                 <p className="text-muted-foreground">We provide more than just certificates; we provide careers.</p>
               </div>
               <div className="grid sm:grid-cols-2 gap-8">

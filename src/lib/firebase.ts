@@ -1,12 +1,15 @@
+
 'use client';
 
 import { initializeFirebase } from "@/firebase";
 
 /**
  * This file provides a compatibility layer for existing code.
- * It uses the centralized initialization logic to ensure consistent configuration
- * and prevent invalid API key errors during initialization.
+ * It uses a getter pattern to ensure Firebase is only initialized when needed
+ * and remains SSR-safe by avoiding top-level side effects.
  */
-const { firestore, auth } = initializeFirebase();
+export const getFirestoreDb = () => initializeFirebase().firestore;
+export const getFirebaseAuth = () => initializeFirebase().auth;
 
-export { firestore as db, auth };
+// For legacy code that expects static exports, we export a proxy or functions.
+// Note: It's preferred to use the Firebase hooks (useFirestore, useAuth) in React components.

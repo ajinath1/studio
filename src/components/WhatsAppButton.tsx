@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react';
@@ -14,8 +15,8 @@ export const WhatsAppButton = () => {
   
   const phoneNumber = "919876543210";
   const baseMessage = currentCourse 
-    ? `Hi! I am interested in the ${currentCourse.name} course at Unnati CloudDev. Could you please provide more details?`
-    : "Hi! I am interested in DevOps and Cloud training at Unnati CloudDev.";
+    ? `Hi! I am interested in the ${currentCourse.name} course at Unnati Development and Training Center. Could you please provide more details?`
+    : "Hi! I am interested in DevOps and Cloud training at Unnati Development and Training Center.";
     
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(baseMessage)}`;
 
