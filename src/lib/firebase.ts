@@ -1,4 +1,3 @@
-
 'use client';
 
 import { initializeFirebase } from "@/firebase";

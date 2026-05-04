@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -26,7 +25,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const courseIcons: Record<string, React.ElementType> = {
   'cla-rhcsa': Terminal,
@@ -41,7 +39,6 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const logo = PlaceHolderImages.find(img => img.id === 'unnati-logo');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,26 +67,16 @@ export const Navbar = () => {
       scrolled ? "bg-background/80 backdrop-blur-lg border-white/10 py-3" : "bg-transparent border-transparent py-5"
     )}>
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
-          {logo ? (
-            <Image 
-              src={logo.imageUrl}
-              alt={logo.description}
-              width={200}
-              height={50}
-              className="h-10 w-auto grayscale brightness-200"
-              data-ai-hint={logo.imageHint}
-            />
-          ) : (
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center blue-glow">
-                <GraduationCap className="text-primary-foreground" size={24} />
-              </div>
-              <span className="text-xl font-headline font-bold text-white group-hover:text-primary transition-colors">
-                Unnati <span className="text-primary">Development & Training Center</span>
-              </span>
-            </div>
-          )}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="bg-white p-2 rounded-lg flex items-center justify-center shadow-lg">
+             <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
+                <GraduationCap className="text-primary-foreground" size={20} />
+             </div>
+             {/* Replace the fallback above with <img src="/logo.png" className="h-8 w-auto" /> when file is available */}
+          </div>
+          <span className="hidden lg:inline text-lg font-headline font-bold text-white group-hover:text-primary transition-colors">
+            Unnati <span className="text-primary">Development & Training Center</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}
